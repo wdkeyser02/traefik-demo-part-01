@@ -1,0 +1,15 @@
+services:
+  nginx:
+    container_name: nginx-2
+    image: nginxdemos/nginx-hello
+    restart: unless-stopped
+    networks:
+      - proxy
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.nginx-http-2.rule=Host("nginx-2.myhomelab.eu")
+      - traefik.http.routers.nginx-http-2.entrypoints=http
+      - traefik.http.services.nginx-http-2.loadbalancer.server.port=8080
+networks:
+  proxy:
+    external: true      

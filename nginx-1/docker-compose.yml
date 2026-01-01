@@ -1,0 +1,14 @@
+services:
+  nginx:
+    container_name: nginx-1
+    image: nginxdemos/hello
+    restart: unless-stopped
+    networks:
+      - proxy
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.nginx-http-1.rule=Host("nginx-1.myhomelab.eu")
+      - traefik.http.routers.nginx-http-1.entrypoints=http
+networks:
+  proxy:
+    external: true      
